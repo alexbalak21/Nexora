@@ -6,7 +6,7 @@
 > separation between HTTP controllers, application services,
 > repositories, domain models, validation/DTOs, and infrastructure.
 >
-> **Required stack:** Java 21+, Spring Boot, PostgreSQL, Spring Data JPA/Hibernate,
+> **Required stack:** Java 25+, Spring Boot, PostgreSQL, Spring Data JPA/Hibernate,
 > Flyway database migrations, Spring Security, JWT access tokens with rotating
 > refresh tokens, Jakarta Bean Validation for request/response DTOs,
 > Spring WebSocket with STOMP for real-time communication, JUnit 5 and Testcontainers.
@@ -59,7 +59,7 @@ isolated between workspaces.
 
 ### 2.1 Runtime and platform
 
-- Java 21 or newer LTS.
+- Java 25 or newer LTS.
 - Spring Boot 3.x (use the latest compatible stable patch release when implementation begins).
 - Spring MVC for REST APIs and Spring WebSocket with STOMP for real-time communication.
 - PostgreSQL 15+ (or a currently supported PostgreSQL release).
@@ -1154,7 +1154,7 @@ placeholder files or pseudocode.
 
 ## 22. Java and Spring implementation conventions
 
-- Use Java 21+ language features conservatively; keep the code approachable and consistent.
+- Use java 25+ language features conservatively; keep the code approachable and consistent.
 - Use constructor injection and immutable DTOs (Java records are preferred for request/response DTOs where validation and serialization work cleanly).
 - Use `@RestController`, `@RequestMapping`, `@Valid`, and Jakarta Bean Validation for HTTP contracts.
 - Use `@RestControllerAdvice` for a stable error envelope. Never return raw exception messages or stack traces.
