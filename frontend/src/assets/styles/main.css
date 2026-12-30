@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { --bg:#f7f8fc; --surface:#fff; --line:#e2e8f0; --ink:#0f172a; --muted:#64748b; --primary:#4f46e5; --tint:#eef2ff; color-scheme:light; }
+.dark { --bg:#09090b; --surface:#18181b; --line:#27272a; --ink:#f4f4f5; --muted:#a1a1aa; --primary:#a5b4fc; --tint:#24243d; color-scheme:dark; }
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-primary: var(--primary); --color-tint: var(--tint);
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

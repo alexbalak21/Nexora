@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora — Project workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+      colors: { brand: { 50:'#eef2ff',100:'#e0e7ff',500:'#6366f1',600:'#4f46e5',700:'#4338ca' } }
+    }}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { font-family: Inter, 'DM Sans', sans-serif; }
+    body { background:#f7f8fc; }
+    .nav-item { transition:all .18s ease; }
+    .nav-item.active { background:#eef2ff; color:#4f46e5; font-weight:600; }
+    .nav-item:hover:not(.active) { background:#f4f5f9; }
+    .issue-card { transition:transform .18s ease, box-shadow .18s ease; }
+    .issue-card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,23,42,.08); }
+    .dragging { opacity:.45; transform:rotate(1deg); }
+    .drop-zone { background:#eef2ff; outline:2px dashed #818cf8; outline-offset:-5px; }
+    .modal-backdrop { background:rgba(15,23,42,.42); backdrop-filter:blur(4px); }
+    .hide-scrollbar::-webkit-scrollbar { display:none; }
+    .hide-scrollbar { scrollbar-width:none; }
+    .fade-in { animation:fade .22s ease-out; }
+    @keyframes fade { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)} }
+    .avatar { display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; font-size:10px; font-weight:700; width:27px;height:27px; flex:none; }
+    .message-bubble { border-radius:4px 14px 14px 14px; }
+  </style>
+</head>
+<body class="h-full text-slate-800">
+<div class="min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-[248px] bg-white border-r border-slate-200/80 flex flex-col shrink-0">
+    <div class="h-[68px] px-5 flex items-center gap-3 border-b border-slate-100">
+     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-200">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="w-5 h-5 text-white"
+    aria-hidden="true"
+  >
+    <!-- Hexagon -->
+    <path d="M21 15.6V8.4a2 2 0 0 0-1-1.73l-6-3.46a2 2 0 0 0-2 0L5 6.67A2 2 0 0 0 4 8.4v7.2a2 2 0 0 0 1 1.73l6 3.46a2 2 0 0 0 2 0l6-3.46a2 2 0 0 0 1-1.73Z"/>
+
+    <!-- Nexora N -->
+    <path d="M8 15.5V8.8l8 6.4V8.5"/>
+    <path d="M8 8.5h.01M16 15.5h.01" stroke-width="3"/>
+  </svg>
+</div>
+      <div><div class="font-extrabold tracking-tight text-[17px]">nexora<span class="text-indigo-600">.</span></div><div class="text-[10px] text-slate-400 -mt-0.5 tracking-wide">TEAM WORKSPACE</div></div>
+      <button class="ml-auto p-1.5 rounded-lg hover:bg-slate-100 text-slate-400"><i data-lucide="chevrons-up-down" class="w-4 h-4"></i></button>
+    </div>
+    <div class="px-3 pt-5 pb-2">
+      <div class="px-3 mb-2 text-[10px] font-bold text-slate-400 tracking-[.13em]">WORKSPACE</div>
+      <nav class="space-y-1">
+        <button data-page="Overview" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="layout-dashboard" class="w-[17px]"></i>Overview</button>
+        <button data-page="My issues" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="inbox" class="w-[17px]"></i>My issues <span class="ml-auto text-[10px] bg-slate-100 px-2 py-0.5 rounded-full text-slate-500">8</span></button>
+        <button data-page="Projects" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="folder-kanban" class="w-[17px]"></i>Projects</button>
+        <button data-page="People & teams" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="users" class="w-[17px]"></i>People & teams</button>
+      </nav>
+      <div class="px-3 mt-7 mb-2 flex items-center justify-between text-[10px] font-bold text-slate-400 tracking-[.13em]"><span>COMMUNICATION</span><button class="hover:text-indigo-600"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button></div>
+      <nav class="space-y-1">
+        <button data-page="Messages" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="message-circle" class="w-[17px]"></i>Messages <span class="ml-auto bg-indigo-600 text-white rounded-full text-[10px] px-1.5 py-0.5">3</span></button>
+        <button data-page="Mentions" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="at-sign" class="w-[17px]"></i>Mentions</button>
+        <button data-page="Notifications" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px]"><i data-lucide="bell" class="w-[17px]"></i>Notifications <span class="ml-auto w-2 h-2 rounded-full bg-rose-500"></span></button>
+      </nav>
+      <div class="px-3 mt-7 mb-2 flex items-center justify-between text-[10px] font-bold text-slate-400 tracking-[.13em]"><span>YOUR PROJECTS</span><button class="hover:text-indigo-600"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button></div>
+      <div class="space-y-1">
+        <button data-page="Mobile app" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[12px]"><span class="w-6 h-6 rounded-md bg-violet-100 text-violet-700 grid place-items-center text-[10px] font-bold">M</span>Mobile app <span class="ml-auto text-[10px] text-slate-400">12</span></button>
+        <button data-page="Website refresh" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[12px]"><span class="w-6 h-6 rounded-md bg-amber-100 text-amber-700 grid place-items-center text-[10px] font-bold">W</span>Website refresh</button>
+        <button data-page="Platform API" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[12px]"><span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 grid place-items-center text-[10px] font-bold">P</span>Platform API</button>
+      </div>
+    </div>
+    <div class="mt-auto p-3">
+      <div class="rounded-xl bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 p-3 mb-3">
+        <div class="flex items-center gap-2 text-indigo-700 text-xs font-semibold"><i data-lucide="sparkles" class="w-4 h-4"></i>Nexora Pro</div>
+        <p class="text-[10px] text-slate-500 mt-1.5 leading-relaxed">Bring your team together with advanced workflows.</p>
+        <button class="mt-2 text-[10px] font-semibold text-indigo-700">Explore features →</button>
+      </div>
+      <button data-page="Settings" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[12px] text-slate-500"><i data-lucide="settings" class="w-4 h-4"></i>Settings</button>
+      <div class="border-t border-slate-100 mt-2 pt-3 flex items-center gap-2.5 px-2">
+        <div class="avatar bg-indigo-100 text-indigo-700 w-8 h-8">JD</div>
+        <div class="min-w-0"><div class="text-xs font-semibold">Jordan Davis</div><div class="text-[10px] text-slate-400">Product designer</div></div>
+        <button class="ml-auto text-slate-400"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 min-w-0">
+    <header class="h-[68px] bg-white/90 border-b border-slate-200/80 flex items-center px-7 gap-5 sticky top-0 z-20">
+      <div class="flex items-center gap-2 text-xs text-slate-400"><span>Workspace</span><i data-lucide="chevron-right" class="w-3 h-3"></i><span id="crumb" class="text-slate-700 font-semibold">Overview</span></div>
+      <div class="ml-auto flex items-center gap-3">
+        <button class="hidden md:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[11px] text-slate-400 w-56" onclick="document.getElementById('searchBox').focus()"><i data-lucide="search" class="w-3.5 h-3.5"></i><span>Search anything...</span><span class="ml-auto border border-slate-200 rounded px-1.5 py-0.5 text-[9px]">⌘ K</span></button>
+        <button onclick="showPage('Notifications')" class="relative p-2 rounded-lg hover:bg-slate-50 text-slate-500"><i data-lucide="bell" class="w-[18px] h-[18px]"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span></button>
+        <button class="p-2 rounded-lg hover:bg-slate-50 text-slate-500"><i data-lucide="help-circle" class="w-[18px] h-[18px]"></i></button>
+        <div class="avatar bg-indigo-100 text-indigo-700 w-8 h-8 border-2 border-white shadow-sm">JD</div>
+      </div>
+    </header>
+
+    <div id="pageContent" class="max-w-[1600px] mx-auto px-7 py-7 fade-in">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-7">
+        <div><div class="text-xs text-slate-400 mb-1">Tuesday, October 22, 2024</div><h1 class="text-[26px] font-bold tracking-tight text-slate-900">Good morning, Jordan <span>✦</span></h1><p class="text-sm text-slate-500 mt-1">Here's what's happening across your workspace.</p></div>
+        <div class="flex gap-2"><button onclick="showToast('Your workspace report is being prepared')" class="border border-slate-200 bg-white rounded-lg px-3 py-2 text-xs font-medium text-slate-600 flex items-center gap-2 hover:bg-slate-50"><i data-lucide="download" class="w-3.5 h-3.5"></i>Export</button><button onclick="openIssueModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg px-3.5 py-2 text-xs font-semibold flex items-center gap-2 shadow-sm shadow-indigo-200"><i data-lucide="plus" class="w-4 h-4"></i>Create issue</button></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white border border-slate-200/80 rounded-xl p-4"><div class="flex justify-between"><span class="text-xs text-slate-500">Active projects</span><span class="w-8 h-8 bg-indigo-50 text-indigo-600 rounded-lg grid place-items-center"><i data-lucide="folder-kanban" class="w-4 h-4"></i></span></div><div class="text-2xl font-bold mt-2">08</div><div class="text-[10px] text-emerald-600 mt-1">↑ 2 <span class="text-slate-400">from last month</span></div></div>
+        <div class="bg-white border border-slate-200/80 rounded-xl p-4"><div class="flex justify-between"><span class="text-xs text-slate-500">Open issues</span><span class="w-8 h-8 bg-amber-50 text-amber-600 rounded-lg grid place-items-center"><i data-lucide="clipboard-list" class="w-4 h-4"></i></span></div><div class="text-2xl font-bold mt-2">24</div><div class="text-[10px] text-slate-400 mt-1">Across all projects</div></div>
+        <div class="bg-white border border-slate-200/80 rounded-xl p-4"><div class="flex justify-between"><span class="text-xs text-slate-500">Completed this week</span><span class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg grid place-items-center"><i data-lucide="check-check" class="w-4 h-4"></i></span></div><div class="text-2xl font-bold mt-2">18</div><div class="text-[10px] text-emerald-600 mt-1">↑ 12% <span class="text-slate-400">vs last week</span></div></div>
+        <div class="bg-white border border-slate-200/80 rounded-xl p-4"><div class="flex justify-between"><span class="text-xs text-slate-500">Team members</span><span class="w-8 h-8 bg-violet-50 text-violet-600 rounded-lg grid place-items-center"><i data-lucide="users" class="w-4 h-4"></i></span></div><div class="text-2xl font-bold mt-2">12</div><div class="text-[10px] text-slate-400 mt-1">3 active right now</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-[1.55fr_1fr] gap-5">
+        <section class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100"><div><h2 class="text-sm font-bold">My priorities</h2><p class="text-[11px] text-slate-400 mt-0.5">Issues that need your attention</p></div><button onclick="showPage('My issues')" class="text-[11px] text-indigo-600 font-semibold">View all →</button></div>
+          <div id="priorityList" class="divide-y divide-slate-100">
+            <div class="p-4 flex items-center gap-3 hover:bg-slate-50/70"><span class="w-1.5 h-9 rounded-full bg-rose-500"></span><div class="min-w-0 flex-1"><div class="text-[10px] text-slate-400 mb-1">ORB-124 · Mobile app</div><div class="text-xs font-semibold truncate">Fix authentication redirect on iOS</div></div><span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-1 rounded-md">Urgent</span><div class="avatar bg-indigo-100 text-indigo-700">JD</div></div>
+            <div class="p-4 flex items-center gap-3 hover:bg-slate-50/70"><span class="w-1.5 h-9 rounded-full bg-amber-400"></span><div class="min-w-0 flex-1"><div class="text-[10px] text-slate-400 mb-1">ORB-119 · Mobile app</div><div class="text-xs font-semibold truncate">Review new onboarding flow</div></div><span class="text-[10px] bg-amber-50 text-amber-700 px-2 py-1 rounded-md">High</span><div class="avatar bg-pink-100 text-pink-700">AM</div></div>
+            <div class="p-4 flex items-center gap-3 hover:bg-slate-50/70"><span class="w-1.5 h-9 rounded-full bg-sky-400"></span><div class="min-w-0 flex-1"><div class="text-[10px] text-slate-400 mb-1">WEB-087 · Website refresh</div><div class="text-xs font-semibold truncate">Update responsive navigation states</div></div><span class="text-[10px] bg-sky-50 text-sky-700 px-2 py-1 rounded-md">Medium</span><div class="avatar bg-emerald-100 text-emerald-700">MK</div></div>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100"><div><h2 class="text-sm font-bold">Recent activity</h2><p class="text-[11px] text-slate-400 mt-0.5">Latest updates from your team</p></div><button onclick="showPage('Activity')" class="text-[11px] text-indigo-600 font-semibold">See all →</button></div>
+          <div class="p-5 space-y-5">
+            <div class="flex gap-3"><div class="avatar bg-pink-100 text-pink-700">AM</div><div class="flex-1"><p class="text-[11px] leading-relaxed"><b class="text-slate-700">Alex Morgan</b> moved <b>ORB-121</b> to <span class="text-indigo-600 font-semibold">In Review</span></p><p class="text-[10px] text-slate-400 mt-1">12 minutes ago · Mobile app</p></div></div>
+            <div class="flex gap-3"><div class="avatar bg-emerald-100 text-emerald-700">MK</div><div class="flex-1"><p class="text-[11px] leading-relaxed"><b class="text-slate-700">Mia Kim</b> commented on <b>WEB-087</b></p><p class="text-[10px] text-slate-400 mt-1">38 minutes ago · Website refresh</p></div></div>
+            <div class="flex gap-3"><div class="avatar bg-amber-100 text-amber-700">SL</div><div class="flex-1"><p class="text-[11px] leading-relaxed"><b class="text-slate-700">Sam Lee</b> created a new issue <b>API-042</b></p><p class="text-[10px] text-slate-400 mt-1">1 hour ago · Platform API</p></div></div>
+            <div class="flex gap-3"><div class="avatar bg-violet-100 text-violet-700">RC</div><div class="flex-1"><p class="text-[11px] leading-relaxed"><b class="text-slate-700">Riley Chen</b> completed <b>ORB-115</b></p><p class="text-[10px] text-slate-400 mt-1">2 hours ago · Mobile app</p></div></div>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100"><div><h2 class="text-sm font-bold">Project progress</h2><p class="text-[11px] text-slate-400 mt-0.5">A quick look at active work</p></div><button onclick="showPage('Projects')" class="text-[11px] text-indigo-600 font-semibold">All projects →</button></div>
+          <div class="p-5 space-y-5">
+            <div><div class="flex justify-between text-xs mb-2"><span class="font-semibold">Mobile app redesign</span><span class="text-slate-500">72%</span></div><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width:72%"></div></div><div class="text-[10px] text-slate-400 mt-2">18 of 25 issues completed</div></div>
+            <div><div class="flex justify-between text-xs mb-2"><span class="font-semibold">Website refresh</span><span class="text-slate-500">46%</span></div><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-violet-500 rounded-full" style="width:46%"></div></div><div class="text-[10px] text-slate-400 mt-2">11 of 24 issues completed</div></div>
+            <div><div class="flex justify-between text-xs mb-2"><span class="font-semibold">Platform API</span><span class="text-slate-500">89%</span></div><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:89%"></div></div><div class="text-[10px] text-slate-400 mt-2">32 of 36 issues completed</div></div>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100"><div><h2 class="text-sm font-bold">Team conversations</h2><p class="text-[11px] text-slate-400 mt-0.5">Pick up where you left off</p></div><button onclick="showPage('Messages')" class="text-[11px] text-indigo-600 font-semibold">Open messages →</button></div>
+          <div class="divide-y divide-slate-100">
+            <button onclick="showPage('Messages')" class="w-full p-4 flex gap-3 text-left hover:bg-slate-50"><div class="avatar bg-pink-100 text-pink-700 w-9 h-9">AM</div><div class="flex-1 min-w-0"><div class="flex justify-between"><span class="text-xs font-semibold">Alex Morgan</span><span class="text-[10px] text-slate-400">10:42</span></div><p class="text-[11px] text-slate-500 truncate mt-1">The latest build is ready for review 🚀</p></div><span class="w-2 h-2 bg-indigo-500 rounded-full mt-2"></span></button>
+            <button onclick="showPage('Messages')" class="w-full p-4 flex gap-3 text-left hover:bg-slate-50"><div class="avatar bg-emerald-100 text-emerald-700 w-9 h-9">MK</div><div class="flex-1 min-w-0"><div class="flex justify-between"><span class="text-xs font-semibold">Mia Kim</span><span class="text-[10px] text-slate-400">09:18</span></div><p class="text-[11px] text-slate-500 truncate mt-1">Sounds good, I'll take a look!</p></div></button>
+            <button onclick="showPage('Messages')" class="w-full p-4 flex gap-3 text-left hover:bg-slate-50"><div class="avatar bg-slate-100 text-slate-700 w-9 h-9">#</div><div class="flex-1 min-w-0"><div class="flex justify-between"><span class="text-xs font-semibold"># mobile-dev</span><span class="text-[10px] text-slate-400">Yesterday</span></div><p class="text-[11px] text-slate-500 truncate mt-1">Sam: API endpoints are now documented.</p></div></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Issue modal -->
+<div id="issueModal" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden fade-in">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between"><div><h3 class="font-bold text-sm">Create an issue</h3><p class="text-[11px] text-slate-400 mt-1">Add a task to your project</p></div><button onclick="closeIssueModal()" class="p-2 hover:bg-slate-100 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <form id="issueForm" class="p-6 space-y-4">
+      <div><label class="text-xs font-semibold text-slate-600">Issue title</label><input id="issueTitle" required placeholder="What needs to be done?" class="mt-1.5 w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400"></div>
+      <div><label class="text-xs font-semibold text-slate-600">Description</label><textarea placeholder="Add a little more context..." rows="3" class="mt-1.5 w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400"></textarea></div>
+      <div class="grid grid-cols-2 gap-3"><div><label class="text-xs font-semibold text-slate-600">Issue type</label><select class="mt-1.5 w-full border border-slate-200 rounded-lg px-3 py-2 text-xs bg-white"><option>Task</option><option>Bug</option><option>Story</option><option>Epic</option></select></div><div><label class="text-xs font-semibold text-slate-600">Priority</label><select class="mt-1.5 w-full border border-slate-200 rounded-lg px-3 py-2 text-xs bg-white"><option>Medium</option><option>Low</option><option>High</option><option>Urgent</option></select></div></div>
+      <div class="grid grid-cols-2 gap-3"><div><label class="text-xs font-semibold text-slate-600">Project</label><select class="mt-1.5 w-full border border-slate-200 rounded-lg px-3 py-2 text-xs bg-white"><option>Mobile app (ORB)</option><option>Website refresh (WEB)</option><option>Platform API (API)</option></select></div><div><label class="text-xs font-semibold text-slate-600">Assignee</label><select class="mt-1.5 w-full border border-slate-200 rounded-lg px-3 py-2 text-xs bg-white"><option>Jordan Davis</option><option>Alex Morgan</option><option>Mia Kim</option><option>Sam Lee</option></select></div></div>
+      <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeIssueModal()" class="px-4 py-2 text-xs font-semibold text-slate-500 hover:bg-slate-50 rounded-lg">Cancel</button><button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg">Create issue</button></div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span id="toastText">Done</span></div>
+
+<script>
+const pageContent = document.getElementById('pageContent');
+const defaultOverview = pageContent.innerHTML;
+function icon(name, cls='w-4 h-4'){ return `<i data-lucide="${name}" class="${cls}"></i>`; }
+function showToast(message){ const t=document.getElementById('toast'); document.getElementById('toastText').textContent=message; t.classList.remove('hidden'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.add('hidden'),2400); }
+function showPage(page){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  document.getElementById('crumb').textContent=page;
+  if(page==='Overview'){pageContent.innerHTML=defaultOverview;}
+  else if(page==='Messages'){renderMessages();}
+  else if(page==='Notifications'){renderNotifications();}
+  else if(page==='Mobile app'){renderBoard();}
+  else if(page==='My issues'){renderMyIssues();}
+  else {pageContent.innerHTML=`<div class="fade-in"><div class="flex items-center justify-between mb-7"><div><p class="text-xs text-slate-400 mb-1">Workspace</p><h1 class="text-2xl font-bold">${page}</h1><p class="text-sm text-slate-500 mt-1">Manage your ${page.toLowerCase()} in one place.</p></div><button onclick="showToast('This action is part of the interactive mockup')" class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-xs font-semibold">+ Create new</button></div><div class="bg-white border border-slate-200 rounded-xl p-12 text-center"><div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 grid place-items-center mx-auto mb-4">${icon('layers','w-6 h-6')}</div><h3 class="font-semibold text-sm">Your ${page.toLowerCase()} workspace</h3><p class="text-xs text-slate-400 mt-2 max-w-sm mx-auto">This area is represented in the product navigation. The full implementation will connect it to your projects, team and activity data.</p></div></div>`;}
+  lucide.createIcons();
+}
+function renderBoard(){
+ pageContent.innerHTML=`<div class="fade-in"><div class="flex flex-wrap justify-between items-end gap-4 mb-6"><div><div class="flex items-center gap-2 text-xs text-slate-400 mb-2"><span class="w-5 h-5 rounded bg-violet-100 text-violet-700 grid place-items-center font-bold text-[9px]">M</span> Mobile app / <span class="text-slate-600">Board</span></div><h1 class="text-2xl font-bold">Mobile app redesign</h1><p class="text-xs text-slate-500 mt-1">Plan, track and ship your team's work.</p></div><div class="flex gap-2"><button class="border border-slate-200 bg-white rounded-lg px-3 py-2 text-xs flex items-center gap-2" onclick="showToast('Filter options coming soon')">${icon('list-filter')} Filter</button><button onclick="openIssueModal()" class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-xs font-semibold flex items-center gap-2">${icon('plus')} Add issue</button></div></div><div class="flex items-center gap-4 border-b border-slate-200 mb-5 text-xs"><button class="pb-3 border-b-2 border-indigo-600 text-indigo-600 font-semibold">Board</button><button class="pb-3 text-slate-400" onclick="showToast('Issue list view selected')">List</button><button class="pb-3 text-slate-400" onclick="showToast('Calendar view selected')">Calendar</button><span class="ml-auto pb-3 text-slate-400">25 issues · Updated just now</span></div><div id="board" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div></div>`;
+ const columns=[['TO DO','slate','ORB-128|Design empty states|Task|High|JD','ORB-126|Add account settings screen|Story|Medium|AM'],['IN PROGRESS','indigo','ORB-124|Fix authentication redirect on iOS|Bug|Urgent|JD','ORB-122|Implement profile editing|Task|Medium|MK'],['IN REVIEW','amber','ORB-121|Update onboarding illustrations|Story|High|AM'],['DONE','emerald','ORB-115|Create design tokens|Task|Low|MK','ORB-110|Set up navigation structure|Task|Medium|JD']];
+ const board=document.getElementById('board');
+ columns.forEach((col,idx)=>{const [name,color,...items]=col; const wrap=document.createElement('div');wrap.className='bg-slate-100/70 rounded-xl p-3 min-h-[420px]';wrap.dataset.status=name;wrap.innerHTML=`<div class="flex items-center justify-between mb-3 px-1"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-${color}-500"></span><span class="text-[10px] font-bold tracking-wider text-slate-600">${name}</span><span class="text-[10px] text-slate-400">${items.length}</span></div><button onclick="openIssueModal()" class="text-slate-400 hover:text-indigo-600">${icon('plus','w-4 h-4')}</button></div><div class="space-y-2 min-h-[340px]" data-drop="${name}"></div>`;const list=wrap.querySelector('[data-drop]');items.forEach(item=>{const [id,title,type,priority,assignee]=item.split('|');list.appendChild(makeCard(id,title,type,priority,assignee));});list.addEventListener('dragover',e=>{e.preventDefault();list.classList.add('drop-zone')});list.addEventListener('dragleave',()=>list.classList.remove('drop-zone'));list.addEventListener('drop',e=>{e.preventDefault();list.classList.remove('drop-zone');const card=document.querySelector('.dragging');if(card){list.appendChild(card);showToast(`${card.dataset.issue} moved to ${name}`)}});board.appendChild(wrap);});
+ lucide.createIcons();
+}
+function makeCard(id,title,type,priority,assignee){const el=document.createElement('div');el.draggable=true;el.dataset.issue=id;el.className='issue-card bg-white border border-slate-200/80 rounded-lg p-3 cursor-grab';const p=priority==='Urgent'?'rose':priority==='High'?'amber':priority==='Medium'?'sky':'slate';el.innerHTML=`<div class="flex justify-between items-center mb-2"><span class="text-[10px] text-slate-400 font-semibold">${id}</span>${icon(type==='Bug'?'bug':type==='Story'?'book-open':'check-square','w-3.5 h-3.5 text-slate-400')}</div><p class="text-[11px] font-semibold leading-relaxed text-slate-700">${title}</p><div class="flex items-center gap-2 mt-3"><span class="text-[9px] bg-${p}-50 text-${p}-700 px-2 py-1 rounded">${priority}</span><span class="text-[9px] text-slate-400">${type}</span><span class="ml-auto avatar ${assignee==='JD'?'bg-indigo-100 text-indigo-700':assignee==='AM'?'bg-pink-100 text-pink-700':'bg-emerald-100 text-emerald-700'}">${assignee}</span></div>`;el.addEventListener('dragstart',()=>el.classList.add('dragging'));el.addEventListener('dragend',()=>el.classList.remove('dragging'));el.addEventListener('click',()=>showToast(`Opened ${id} · Issue details`));return el;}
+function renderMessages(){pageContent.innerHTML=`<div class="fade-in"><div class="flex items-center justify-between mb-5"><div><h1 class="text-2xl font-bold">Messages</h1><p class="text-xs text-slate-500 mt-1">Stay connected with your team.</p></div><button onclick="showToast('New conversation started')" class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-xs font-semibold flex gap-2 items-center">${icon('square-pen')} New message</button></div><div class="bg-white border border-slate-200 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-[260px_1fr] min-h-[570px]"><div class="border-r border-slate-100"><div class="p-3 border-b border-slate-100"><div class="relative"><i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i><input placeholder="Find a conversation" class="w-full bg-slate-50 rounded-lg pl-8 pr-3 py-2 text-[11px] outline-none"></div></div><div class="p-3"><div class="text-[9px] font-bold tracking-widest text-slate-400 px-2 mb-2">DIRECT MESSAGES</div><button class="w-full flex items-center gap-2.5 p-2 rounded-lg bg-indigo-50 text-left"><span class="avatar bg-pink-100 text-pink-700">AM</span><span class="flex-1 min-w-0"><b class="block text-[11px]">Alex Morgan</b><small class="text-[10px] text-slate-500">The latest build is ready...</small></span><span class="w-2 h-2 bg-indigo-500 rounded-full"></span></button><button class="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 text-left"><span class="avatar bg-emerald-100 text-emerald-700">MK</span><span class="flex-1"><b class="block text-[11px]">Mia Kim</b><small class="text-[10px] text-slate-400">Sounds good, thanks!</small></span></button><button class="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 text-left"><span class="avatar bg-amber-100 text-amber-700">SL</span><span class="flex-1"><b class="block text-[11px]">Sam Lee</b><small class="text-[10px] text-slate-400">You: Perfect 🙌</small></span></button><div class="text-[9px] font-bold tracking-widest text-slate-400 px-2 mt-6 mb-2">PROJECT CHANNELS</div><button class="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 text-[11px] text-slate-600"><span class="text-slate-400">#</span> mobile-dev <span class="ml-auto text-[9px] text-slate-400">2</span></button><button class="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 text-[11px] text-slate-600"><span class="text-slate-400">#</span> design-feedback</button><button class="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 text-[11px] text-slate-600"><span class="text-slate-400">#</span> announcements</button></div></div><div class="flex flex-col min-h-[570px]"><div class="px-5 py-3 border-b border-slate-100 flex items-center gap-3"><span class="avatar bg-pink-100 text-pink-700">AM</span><div><b class="text-xs">Alex Morgan</b><div class="text-[10px] text-emerald-600">● Online</div></div><div class="ml-auto flex gap-3 text-slate-400">${icon('phone')}${icon('video')}${icon('info')}</div></div><div id="chatMessages" class="flex-1 p-5 space-y-5 bg-[#fcfcfe]"><div class="text-center"><span class="text-[9px] text-slate-400 bg-slate-100 rounded-full px-3 py-1">TODAY</span></div><div class="flex gap-2.5"><span class="avatar bg-pink-100 text-pink-700">AM</span><div><div class="text-[10px] text-slate-500 mb-1">Alex Morgan · 10:38</div><div class="message-bubble bg-white border border-slate-200 px-3 py-2.5 text-[11px] max-w-md">Hey Jordan! I pushed the latest onboarding updates. Can you take a look when you get a chance?</div></div></div><div class="flex gap-2.5 justify-end"><div><div class="text-[10px] text-slate-500 mb-1 text-right">You · 10:40</div><div class="bg-indigo-600 text-white rounded-l-xl rounded-br-xl px-3 py-2.5 text-[11px] max-w-md">Absolutely! I'll review it after the stand-up. The new flow is looking great 👏</div></div><span class="avatar bg-indigo-100 text-indigo-700">JD</span></div><div class="flex gap-2.5"><span class="avatar bg-pink-100 text-pink-700">AM</span><div><div class="text-[10px] text-slate-500 mb-1">Alex Morgan · 10:42</div><div class="message-bubble bg-white border border-slate-200 px-3 py-2.5 text-[11px]">Perfect, thank you! Here's the related issue: <a class="text-indigo-600 font-semibold">ORB-119</a></div></div></div></div><form id="chatForm" class="p-4 border-t border-slate-100"><div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 py-2"><button type="button" class="text-slate-400">${icon('paperclip')}</button><input id="chatInput" class="flex-1 text-xs outline-none px-1" placeholder="Message Alex Morgan..."><button type="button" class="text-slate-400">${icon('smile')}</button><button class="bg-indigo-600 text-white rounded-lg p-2">${icon('send','w-3.5 h-3.5')}</button></div></form></div></div></div>`;
+ document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');if(!input.value.trim())return;const m=document.createElement('div');m.className='flex gap-2.5 justify-end';m.innerHTML=`<div><div class="text-[10px] text-slate-500 mb-1 text-right">You · now</div><div class="bg-indigo-600 text-white rounded-l-xl rounded-br-xl px-3 py-2.5 text-[11px] max-w-md"></div></div><span class="avatar bg-indigo-100 text-indigo-700">JD</span>`;m.querySelector('.bg-indigo-600').textContent=input.value;document.getElementById('chatMessages').appendChild(m);input.value='';showToast('Message sent (mockup)');});lucide.createIcons();}
+function renderNotifications(){const notes=[['at-sign','violet','Alex Morgan mentioned you in a comment','“Jordan, could you review the new onboarding flow?”','5 min ago','New'],['user-plus','indigo','You were added to Mobile app redesign','You now have access to the project workspace.','24 min ago','New'],['message-circle','pink','New message from Mia Kim','“Sounds good, I’ll take a look!”','1 hour ago','New'],['arrow-right-left','amber','ORB-124 was moved to In Progress','Alex Morgan updated the issue status.','2 hours ago','Earlier'],['calendar-clock','rose','Deadline approaching: ORB-119','Due date is tomorrow, October 23.','Yesterday','Earlier']];pageContent.innerHTML=`<div class="fade-in max-w-4xl"><div class="flex justify-between items-end mb-6"><div><h1 class="text-2xl font-bold">Notifications</h1><p class="text-xs text-slate-500 mt-1">Updates and activity that matter to you.</p></div><button onclick="document.querySelectorAll('.notification-new').forEach(x=>x.remove());showToast('All notifications marked as read')" class="text-[11px] text-indigo-600 font-semibold">Mark all as read</button></div><div class="flex gap-2 mb-4"><button class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-semibold">All activity</button><button class="px-3 py-1.5 rounded-lg text-slate-500 hover:bg-white text-[11px]">Unread</button><button class="px-3 py-1.5 rounded-lg text-slate-500 hover:bg-white text-[11px]">Mentions</button></div><div class="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">${notes.map(n=>`<div class="flex gap-3 p-4 hover:bg-slate-50/60"><span class="w-9 h-9 rounded-xl bg-${n[1]}-50 text-${n[1]}-600 grid place-items-center">${icon(n[0])}</span><div class="flex-1"><div class="text-xs font-semibold">${n[2]}</div><p class="text-[11px] text-slate-500 mt-1">${n[3]}</p><p class="text-[10px] text-slate-400 mt-2">${n[4]}</p></div>${n[5]==='New'?'<span class="notification-new w-2 h-2 rounded-full bg-indigo-500 mt-1"></span>':''}</div>`).join('')}</div></div>`;lucide.createIcons();}
+function renderMyIssues(){pageContent.innerHTML=`<div class="fade-in"><div class="flex justify-between items-end mb-6"><div><h1 class="text-2xl font-bold">My issues</h1><p class="text-xs text-slate-500 mt-1">Your assigned work across all projects.</p></div><button onclick="openIssueModal()" class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-xs font-semibold">+ Create issue</button></div><div class="bg-white border border-slate-200 rounded-xl overflow-hidden"><div class="p-4 border-b border-slate-100 flex gap-2"><input placeholder="Search my issues..." class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs w-60"><select class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs"><option>All statuses</option><option>In Progress</option><option>To Do</option></select></div><table class="w-full text-left"><thead class="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-400"><tr><th class="p-4">Issue</th><th class="p-4">Status</th><th class="p-4">Priority</th><th class="p-4">Due date</th></tr></thead><tbody class="text-xs divide-y divide-slate-100">${[['ORB-124','Fix authentication redirect on iOS','In Progress','Urgent','Oct 24'],['ORB-119','Review new onboarding flow','To Do','High','Oct 23'],['WEB-087','Update responsive navigation states','In Review','Medium','Oct 28'],['ORB-122','Implement profile editing','In Progress','Medium','Oct 30']].map(x=>`<tr class="hover:bg-slate-50"><td class="p-4"><span class="text-[10px] text-slate-400 block mb-1">${x[0]}</span><b>${x[1]}</b></td><td class="p-4"><span class="bg-indigo-50 text-indigo-600 rounded px-2 py-1 text-[10px]">${x[2]}</span></td><td class="p-4">${x[3]}</td><td class="p-4 text-slate-500">${x[4]}</td></tr>`).join('')}</tbody></table></div></div>`;}
+function openIssueModal(){const m=document.getElementById('issueModal');m.classList.remove('hidden');m.classList.add('flex');document.getElementById('issueTitle').focus();lucide.createIcons();}
+function closeIssueModal(){const m=document.getElementById('issueModal');m.classList.add('hidden');m.classList.remove('flex');}
+document.getElementById('issueForm').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('issueTitle').value;closeIssueModal();e.target.reset();showToast('Issue created: '+title);});
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();showToast('Global search · prototype');}if(e.key==='Escape')closeIssueModal();});
+lucide.createIcons();
+</script>
+</body>
+</html>

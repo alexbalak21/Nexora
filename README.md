@@ -6,7 +6,7 @@ Nexora brings project and issue management together with team communication in o
 
 This repository contains the full-stack Nexora application:
 
-- **Backend:** Java 21+, Spring Boot 3, Spring Security, Spring Data JPA, PostgreSQL and Flyway.
+- **Backend:** java 25+, Spring Boot 3, Spring Security, Spring Data JPA, PostgreSQL and Flyway.
 - **Frontend:** React, TypeScript, Vite and Tailwind CSS.
 - **Real-time communication:** Spring WebSocket with STOMP.
 - **File storage:** private local storage for development, with an S3-compatible storage adapter supported for production deployments.
@@ -172,7 +172,7 @@ Provide a consistent search experience across the resources the current user is 
 
 | Technology | Purpose |
 |---|---|
-| Java 21+ | Backend language and runtime |
+| java 25+ | Backend language and runtime |
 | Spring Boot 3.x | Application framework |
 | Spring MVC | REST API |
 | Spring Security | Authentication and authorization |
@@ -439,7 +439,7 @@ Suggested feature areas:
 
 Install the following tools before starting local development:
 
-- Java 21 or newer.
+- java 25 or newer.
 - Maven (the committed Maven Wrapper should be used for project commands).
 - Node.js LTS compatible with the selected Vite version.
 - npm, or the package manager selected by the frontend project.
