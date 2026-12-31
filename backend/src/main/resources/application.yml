@@ -1,4 +1,8 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nexora}
     username: ${SPRING_DATASOURCE_USERNAME:nexora}
@@ -7,5 +11,6 @@ spring:
     hibernate.ddl-auto: validate
     open-in-view: false
 app:
+  upload-dir: ${UPLOAD_DIR:./uploads}
   jwt-secret: ${JWT_SECRET}
   secure-cookie: ${SECURE_COOKIE:true}

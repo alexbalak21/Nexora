@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.*;
 public class ApiExceptionHandler {
     public record Error(String code, String message, Map<String, List<String>> details, String request_id) {}
 
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    ResponseEntity<Map<String, Error>> tooLarge() {
+        return ResponseEntity.status(413).body(Map.of("error", new Error(
+            "PAYLOAD_TOO_LARGE", "Files must be 10 MB or smaller.", Map.of(), UUID.randomUUID().toString())));
+    }
+
     @ExceptionHandler({org.springframework.dao.DataIntegrityViolationException.class,
         org.springframework.dao.OptimisticLockingFailureException.class})
     ResponseEntity<Map<String, Error>> conflict() {

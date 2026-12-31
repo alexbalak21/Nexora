@@ -69,6 +69,10 @@ public class TicketService {
         return new CommentView(c.id, users.findById(c.authorId).orElseThrow().displayName, c.body);
     }
 
+    public void requireAccess(UUID userId, UUID ticketId, boolean write) {
+        ticket(userId, ticketId, write);
+    }
+
     private Ticket ticket(UUID userId, UUID ticketId, boolean write) {
         var t = tickets.findById(ticketId).orElseThrow(TicketService::notFound);
         authorize(userId, t.projectId, write);

@@ -36,6 +36,21 @@ export async function api<T>(path: string, body?: object, method = body ? 'POST'
   return json.data
 }
 
+// Uploads and downloads need the bearer token but are not JSON
+export async function fileRequest(path: string, form?: FormData, retry = true): Promise<Response> {
+  const res = await fetch(`/api/${path}`, {
+    method: form ? 'POST' : 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+    body: form,
+  })
+  if (res.status === 401 && retry) {
+    await restore()
+    return fileRequest(path, form, false)
+  }
+  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error?.message ?? 'File request failed')
+  return res
+}
+
 export const logout = () => call('logout')
 
 export function AuthScreen({ onUser }: { onUser: (u: User) => void }) {
