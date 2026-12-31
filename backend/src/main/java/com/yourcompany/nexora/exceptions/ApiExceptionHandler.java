@@ -9,6 +9,13 @@ import org.springframework.web.bind.annotation.*;
 public class ApiExceptionHandler {
     public record Error(String code, String message, Map<String, List<String>> details, String request_id) {}
 
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    ResponseEntity<Map<String, Error>> status(org.springframework.web.server.ResponseStatusException ex) {
+        var code = org.springframework.http.HttpStatus.valueOf(ex.getStatusCode().value()).name();
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of("error",
+            new Error(code, ex.getReason(), Map.of(), UUID.randomUUID().toString())));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<Map<String, Error>> invalid(MethodArgumentNotValidException ex) {
         var details = new LinkedHashMap<String, List<String>>();

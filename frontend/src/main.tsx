@@ -2,13 +2,14 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LayoutDashboard, CircleCheck, Folder, Calendar, MessageSquare, Users, Moon, Sun } from 'lucide-react'
 import './main.css'
+import { AuthScreen, logout, type User } from './auth'
 
 const nav = [
   ['Overview', LayoutDashboard], ['My issues', CircleCheck], ['Projects', Folder],
   ['Calendar', Calendar], ['Messages', MessageSquare], ['People & teams', Users],
 ] as const
 
-function App() {
+function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
   const [page, setPage] = useState<string>('Overview')
   const [api, setApi] = useState('Checking…')
@@ -36,6 +37,7 @@ function App() {
       <main className="flex-1 p-6">
         <header className="mb-6 flex items-center justify-between">
           <h1 className="text-2xl font-semibold">{page}</h1>
+          <button onClick={() => logout().then(onLogout)} className="mr-2 ml-auto">Sign out {user.display_name}</button>
           <button onClick={() => setDark(!dark)} aria-label="Toggle theme" className="rounded-lg border border-slate-200 p-2 dark:border-zinc-800">
             {dark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
@@ -47,6 +49,12 @@ function App() {
       </main>
     </div>
   )
+}
+
+function App() {
+  const [user, setUser] = useState<User | null>(null)
+  useEffect(() => { document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches) }, [])
+  return user ? <Shell user={user} onLogout={() => setUser(null)} /> : <AuthScreen onUser={setUser} />
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
