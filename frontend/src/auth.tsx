@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 
 export type User = { id: string; email: string; display_name: string }
 
+let token = ''
+
 async function call(path: string, body?: object) {
   const res = await fetch(`/api/auth/${path}`, {
     method: 'POST',
@@ -13,11 +15,27 @@ async function call(path: string, body?: object) {
     const details = Object.entries(json?.error?.details ?? {}).map(([k, v]) => `${k}: ${v}`)
     throw new Error(details.join('; ') || json?.error?.message || 'Request failed')
   }
+  if (json?.data?.access_token) token = json.data.access_token
   return json?.data
 }
 
 // The lock stops two tabs or effects from reusing one refresh token
 const restore = async () => await navigator.locks.request('refresh', () => call('refresh'))
+export async function api<T>(path: string, body?: object, retry = true): Promise<T> {
+  const res = await fetch(`/api/${path}`, {
+    method: body ? 'POST' : 'GET',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: body && JSON.stringify(body),
+  })
+  if (res.status === 401 && retry) {
+    await restore()
+    return api(path, body, false)
+  }
+  const json = await res.json().catch(() => null)
+  if (!res.ok) throw new Error(json?.error?.message ?? 'Request failed')
+  return json.data
+}
+
 export const logout = () => call('logout')
 
 export function AuthScreen({ onUser }: { onUser: (u: User) => void }) {

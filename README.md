@@ -1,4 +1,4 @@
-# Nexora (step 2: authentication)
+# Nexora (step 3: workspaces and projects)
 Needs JDK 25, Maven 3.9+, Node 22+, Docker.
 
     docker compose up -d db
