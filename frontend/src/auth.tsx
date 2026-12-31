@@ -21,15 +21,15 @@ async function call(path: string, body?: object) {
 
 // The lock stops two tabs or effects from reusing one refresh token
 const restore = async () => await navigator.locks.request('refresh', () => call('refresh'))
-export async function api<T>(path: string, body?: object, retry = true): Promise<T> {
+export async function api<T>(path: string, body?: object, method = body ? 'POST' : 'GET', retry = true): Promise<T> {
   const res = await fetch(`/api/${path}`, {
-    method: body ? 'POST' : 'GET',
+    method,
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: body && JSON.stringify(body),
   })
   if (res.status === 401 && retry) {
     await restore()
-    return api(path, body, false)
+    return api(path, body, method, false)
   }
   const json = await res.json().catch(() => null)
   if (!res.ok) throw new Error(json?.error?.message ?? 'Request failed')

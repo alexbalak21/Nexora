@@ -9,10 +9,11 @@ import org.springframework.web.bind.annotation.*;
 public class ApiExceptionHandler {
     public record Error(String code, String message, Map<String, List<String>> details, String request_id) {}
 
-    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    @ExceptionHandler({org.springframework.dao.DataIntegrityViolationException.class,
+        org.springframework.dao.OptimisticLockingFailureException.class})
     ResponseEntity<Map<String, Error>> conflict() {
         return ResponseEntity.status(409).body(Map.of("error", new Error(
-            "CONFLICT", "That value is already in use.", Map.of(), UUID.randomUUID().toString())));
+            "CONFLICT", "Conflicting change. Reload and try again.", Map.of(), UUID.randomUUID().toString())));
     }
 
     @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)

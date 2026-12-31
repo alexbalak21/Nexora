@@ -10,5 +10,6 @@ public class Project {
     public String name;
     public String key;
     public String visibility;
+    @Column(name = "next_ticket_number") public int nextTicketNumber = 1;
     @Column(name = "created_by_id") public UUID createdById;
 }

@@ -5,6 +5,10 @@ import java.util.*;
 import org.springframework.data.jpa.repository.*;
 
 public interface ProjectRepository extends JpaRepository<Project, UUID> {
+    @Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Project p where p.id = :id")
+    Optional<Project> lock(UUID id);
+
     @Query("""
         select p from Project p where p.workspaceId = :workspaceId and (
           :admin = true or (:guest = false and p.visibility = 'WORKSPACE')

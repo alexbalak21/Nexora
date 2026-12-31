@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api } from './auth'
+import { Board } from './board'
 
 type Workspace = { id: string; name: string }
 type Project = { id: string; name: string; key: string; visibility: string }
@@ -11,6 +12,7 @@ export function Projects() {
   const [active, setActive] = useState('')
   const [projects, setProjects] = useState<Project[]>([])
   const [error, setError] = useState('')
+  const [board, setBoard] = useState('')
   const fail = useCallback((e: Error) => setError(e.message), [])
 
   useEffect(() => {
@@ -20,6 +22,7 @@ export function Projects() {
   useEffect(() => {
     let current = true
     setProjects([])
+    setBoard('')
     if (active) api<Project[]>(`workspaces/${active}/projects`).then(p => { if (current) setProjects(p) }).catch(fail)
     return () => { current = false }
   }, [active, fail])
@@ -69,9 +72,10 @@ export function Projects() {
         {!projects.length && <p>No projects yet.</p>}
         <ul className="grid gap-3 sm:grid-cols-2">
           {projects.map(p => <li key={p.id} className="rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
-            <strong>{p.name}</strong><div className="text-slate-500">{p.key} · {p.visibility.toLowerCase()}</div>
+            <button onClick={() => setBoard(p.id)} aria-pressed={board === p.id} className="font-bold text-indigo-600 dark:text-indigo-400">{p.name}</button><div className="text-slate-500">{p.key} · {p.visibility.toLowerCase()}</div>
           </li>)}
         </ul>
+        {board && <Board key={board} projectId={board} />}
       </>}
     </div>
   )
