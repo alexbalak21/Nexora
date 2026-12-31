@@ -1,21 +1,52 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import '@fontsource-variable/inter'
-import './assets/styles/main.css'
-import { AppLayout } from './layouts/AppLayout'
-import { Upcoming } from './features/Upcoming'
-import { nav } from './router/nav'
+import { LayoutDashboard, CircleCheck, Folder, Calendar, MessageSquare, Users, Moon, Sun } from 'lucide-react'
+import './main.css'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/app" element={<AppLayout />}>
-          {nav.map((n) => <Route key={n.path} path={n.path} element={<Upcoming title={n.label} step={n.step} />} />)}
-        </Route>
-        <Route path="*" element={<Navigate to="/app/overview" replace />} />
-      </Routes>
-    </BrowserRouter>
-  </StrictMode>,
-)
+const nav = [
+  ['Overview', LayoutDashboard], ['My issues', CircleCheck], ['Projects', Folder],
+  ['Calendar', Calendar], ['Messages', MessageSquare], ['People & teams', Users],
+] as const
+
+function App() {
+  const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
+  const [page, setPage] = useState<string>('Overview')
+  const [api, setApi] = useState('Checking…')
+
+  useEffect(() => { document.documentElement.classList.toggle('dark', dark) }, [dark])
+  useEffect(() => {
+    fetch('/api/health/ready')
+      .then(r => setApi(r.ok ? 'API and database connected' : 'API not ready'))
+      .catch(() => setApi('API unreachable'))
+  }, [])
+
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-50 text-sm text-slate-900 md:flex-row dark:bg-zinc-950 dark:text-zinc-100">
+      <aside className="border-slate-200 bg-white p-3 md:w-64 md:border-r dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mb-4 px-3 text-lg font-bold text-indigo-600 dark:text-indigo-400">Nexora</div>
+        <nav className="flex gap-1 overflow-x-auto md:flex-col">
+          {nav.map(([label, Icon]) => (
+            <button key={label} onClick={() => setPage(label)} aria-current={page === label ? 'page' : undefined}
+              className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100 aria-[current=page]:bg-indigo-50 aria-[current=page]:text-indigo-600 dark:hover:bg-zinc-800 dark:aria-[current=page]:bg-indigo-950 dark:aria-[current=page]:text-indigo-300">
+              <Icon size={18} />{label}
+            </button>
+          ))}
+        </nav>
+      </aside>
+      <main className="flex-1 p-6">
+        <header className="mb-6 flex items-center justify-between">
+          <h1 className="text-2xl font-semibold">{page}</h1>
+          <button onClick={() => setDark(!dark)} aria-label="Toggle theme" className="rounded-lg border border-slate-200 p-2 dark:border-zinc-800">
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+        </header>
+        <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <p>This screen isn’t built yet.</p>
+          <p role="status" className="mt-2 text-slate-500">{api}</p>
+        </section>
+      </main>
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

@@ -1,18 +1,14 @@
 package com.yourcompany.nexora.controllers;
 
-import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.Map;
 import javax.sql.DataSource;
+import java.sql.SQLException;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/health")
 public class HealthController {
-
     private final DataSource dataSource;
 
     public HealthController(DataSource dataSource) {
@@ -20,19 +16,17 @@ public class HealthController {
     }
 
     @GetMapping("/live")
-    public Map<String, Object> live() {
-        return Map.of("data", Map.of("status", "UP"));
+    Map<String, String> live() {
+        return Map.of("status", "UP");
     }
 
     @GetMapping("/ready")
-    public ResponseEntity<Map<String, Object>> ready() {
-        boolean up;
-        try (Connection connection = dataSource.getConnection()) {
-            up = connection.isValid(2);
-        } catch (SQLException e) {
-            up = false;
+    ResponseEntity<Map<String, String>> ready() {
+        try (var c = dataSource.getConnection()) {
+            if (c.isValid(2)) return ResponseEntity.ok(Map.of("status", "UP"));
+        } catch (SQLException ignored) {
+            // details are deliberately not exposed
         }
-        return ResponseEntity.status(up ? 200 : 503)
-            .body(Map.of("data", Map.of("status", up ? "UP" : "DOWN")));
+        return ResponseEntity.status(503).body(Map.of("status", "DOWN"));
     }
 }

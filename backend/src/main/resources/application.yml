@@ -1,18 +1,8 @@
 spring:
-  application:
-    name: nexora
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nexora}
     username: ${SPRING_DATASOURCE_USERNAME:nexora}
-    password: ${SPRING_DATASOURCE_PASSWORD}
+    password: ${SPRING_DATASOURCE_PASSWORD:local-dev-only}
   jpa:
+    hibernate.ddl-auto: validate
     open-in-view: false
-    hibernate:
-      ddl-auto: validate
-  flyway:
-    enabled: true
-app:
-  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
-logging:
-  level:
-    root: ${LOG_LEVEL:INFO}
