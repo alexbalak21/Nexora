@@ -7,6 +7,6 @@ Needs JDK 25, Maven 3.9+, Node 22+, Docker.
     cd backend && mvn spring-boot:run
     cd frontend && npm install && npm run dev
 
-Tests (Docker must be running):
+Tests use a local PostgreSQL with a nexora_test database (no Docker needed):
 
     cd backend && mvn clean test
