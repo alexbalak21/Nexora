@@ -24,19 +24,21 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
   }, [])
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-sm text-slate-900 md:flex-row dark:bg-zinc-950 dark:text-zinc-100">
-      <aside className="border-slate-200 bg-white p-3 md:w-64 md:border-r dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mb-4 px-3 text-lg font-bold text-indigo-600 dark:text-indigo-400">Nexora</div>
+    <div className="flex min-h-screen flex-col bg-[#f7f8fc] text-sm text-slate-900 md:flex-row dark:bg-zinc-950 dark:text-zinc-100">
+      <aside className="border-slate-200 bg-white p-3 md:w-[248px] md:shrink-0 md:border-r dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mb-4 flex items-center gap-3 px-2 text-lg font-bold">
+          <span className="grid size-9 place-items-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-white">N</span>Nexora
+        </div>
         <nav className="flex gap-1 overflow-x-auto md:flex-col">
           {nav.map(([label, Icon]) => (
             <button key={label} onClick={() => setPage(label)} aria-current={page === label ? 'page' : undefined}
-              className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100 aria-[current=page]:bg-indigo-50 aria-[current=page]:text-indigo-600 dark:hover:bg-zinc-800 dark:aria-[current=page]:bg-indigo-950 dark:aria-[current=page]:text-indigo-300">
+              className="flex shrink-0 items-center gap-2 rounded-lg transition-all aria-[current=page]:font-semibold px-3 py-2 hover:bg-slate-100 aria-[current=page]:bg-indigo-50 aria-[current=page]:text-indigo-600 dark:hover:bg-zinc-800 dark:aria-[current=page]:bg-indigo-950 dark:aria-[current=page]:text-indigo-300">
               <Icon size={18} />{label}
             </button>
           ))}
         </nav>
       </aside>
-      <main className="flex-1 p-6">
+      <main className="min-w-0 flex-1 p-4 md:p-6">
         <header className="mb-6 flex items-center justify-between">
           <h1 className="text-2xl font-semibold">{page}</h1>
           <button onClick={() => logout().then(onLogout)} className="mr-2 ml-auto">Sign out {user.display_name}</button>

@@ -73,7 +73,7 @@ export function Board({ projectId }: { projectId: string }) {
           <section key={s} className="w-64 shrink-0 space-y-2 rounded-xl bg-slate-100 p-2 dark:bg-zinc-800">
             <h3 className="font-semibold capitalize">{label(s)}</h3>
             {tickets.filter(t => t.status === s).map(t => (
-              <article key={t.id} className="rounded-lg bg-white p-3 dark:bg-zinc-900">
+              <article key={t.id} className="rounded-xl border border-slate-200 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900">
                 <p className="break-words">#{t.number} {t.title}</p>
                 <p className="mb-2 text-slate-500">{t.priority}</p>
                 <select value={t.status} aria-label={`Status of ticket ${t.number}`} onChange={e => move(t, e.target.value)} className={box}>
