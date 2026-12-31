@@ -1,4 +1,4 @@
-# Nexora (step 6: invitations)
+# Nexora (step 7: messaging and notifications)
 Needs JDK 25, Maven 3.9+, Node 22+, Docker.
 
     docker compose up -d db

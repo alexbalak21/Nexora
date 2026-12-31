@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LayoutDashboard, CircleCheck, Folder, Calendar, MessageSquare, Users, Moon, Sun } from 'lucide-react'
 import './main.css'
+import { Messages } from './messages'
 import { Projects } from './projects'
 import { AuthScreen, logout, type User } from './auth'
 
@@ -44,7 +45,7 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
           </button>
         </header>
         <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          {page === 'Projects' ? <Projects /> : <p>This screen isn’t built yet.</p>}
+          {page === 'Messages' ? <Messages /> : page === 'Projects' ? <Projects /> : <p>This screen isn’t built yet.</p>}
           <p role="status" className="mt-2 text-slate-500">{api}</p>
         </section>
       </main>
