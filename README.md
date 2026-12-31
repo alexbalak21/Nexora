@@ -1,4 +1,4 @@
-# Nexora (step 5: attachments)
+# Nexora (step 6: invitations)
 Needs JDK 25, Maven 3.9+, Node 22+, Docker.
 
     docker compose up -d db

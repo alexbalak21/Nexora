@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api } from './auth'
 import { Board } from './board'
+import { Invitations } from './invitations'
 
 type Workspace = { id: string; name: string }
 type Project = { id: string; name: string; key: string; visibility: string }
@@ -57,6 +58,9 @@ export function Projects() {
         <input name="name" required maxLength={120} aria-label="Workspace name" placeholder="New workspace name" className={box} />
         <button className={primary}>Create workspace</button>
       </form>
+      <Invitations key={active} workspaceId={active} onJoined={() => {
+        api<Workspace[]>('workspaces').then(w => { setWorkspaces(w); setActive(w.at(-1)?.id ?? '') }).catch(fail)
+      }} />
       {active && <>
         <form className="flex flex-wrap gap-2" onSubmit={e => submit(e, async v => {
           const p = await api<Project>(`workspaces/${active}/projects`, v)
