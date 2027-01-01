@@ -17,9 +17,9 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 @SpringBootTest(properties = {"app.jwt-secret=test-only-secret-that-is-at-least-32-bytes", "app.secure-cookie=true",
-        "spring.datasource.url=jdbc:postgresql://localhost:5432/nexora_test",
-        "spring.datasource.username=nexora",
-        "spring.datasource.password=local-dev-only"})
+        "spring.datasource.url=jdbc:postgresql://localhost:5432/nexora",
+        "spring.datasource.username=postgres",
+        "spring.datasource.password=root"})
 @AutoConfigureMockMvc
 class SecurityIntegrationTest {
     @Autowired MockMvc mvc;
