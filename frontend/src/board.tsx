@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api } from './auth'
 import { Attachments } from './attachments'
+import { TicketDetails } from './ticket-details'
 
 type Ticket = { id: string; number: number; title: string; priority: string; status: string; version: number }
 type Comment = { id: string; author: string; body: string }
@@ -80,7 +81,7 @@ export function Board({ projectId }: { projectId: string }) {
                   {statuses.map(x => <option key={x} value={x}>{label(x)}</option>)}
                 </select>
                 <button onClick={() => setOpen(open === t.id ? '' : t.id)} aria-expanded={open === t.id} className="ml-2 text-indigo-600 dark:text-indigo-400">Details</button>
-                {open === t.id && <><Attachments id={t.id} fail={fail} /><Comments id={t.id} fail={fail} /></>}
+                {open === t.id && <><TicketDetails id={t.id} version={t.version} fail={fail} onChanged={load} /><Attachments id={t.id} fail={fail} /><Comments id={t.id} fail={fail} /></>}
               </article>
             ))}
           </section>
