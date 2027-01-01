@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api } from './auth'
 import { Board } from './board'
+import { Members } from './members'
 import { Invitations } from './invitations'
 
 type Workspace = { id: string; name: string }
@@ -79,7 +80,7 @@ export function Projects() {
             <button onClick={() => setBoard(p.id)} aria-pressed={board === p.id} className="font-bold text-indigo-600 dark:text-indigo-400">{p.name}</button><div className="text-slate-500">{p.key} · {p.visibility.toLowerCase()}</div>
           </li>)}
         </ul>
-        {board && <Board key={board} projectId={board} />}
+        {board && <><Members key={`members-${board}`} projectId={board} /><Board key={board} projectId={board} /></>}
       </>}
     </div>
   )
