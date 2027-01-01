@@ -1,14 +1,16 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { LayoutDashboard, CircleCheck, Folder, Calendar, MessageSquare, Users, Moon, Sun } from 'lucide-react'
+import { Settings as Cog, LayoutDashboard, CircleCheck, Folder, Calendar, MessageSquare, Users, Moon, Sun } from 'lucide-react'
 import './main.css'
+import { Settings, type Profile } from './settings'
+import { api as request, fileRequest } from './auth'
 import { Messages } from './messages'
 import { Projects } from './projects'
 import { AuthScreen, logout, type User } from './auth'
 
 const nav = [
   ['Overview', LayoutDashboard], ['My issues', CircleCheck], ['Projects', Folder],
-  ['Calendar', Calendar], ['Messages', MessageSquare], ['People & teams', Users],
+  ['Calendar', Calendar], ['Messages', MessageSquare], ['People & teams', Users], ['Settings', Cog],
 ] as const
 
 function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
@@ -17,6 +19,23 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
   const [api, setApi] = useState('Checking…')
 
   useEffect(() => { document.documentElement.classList.toggle('dark', dark) }, [dark])
+  const [profile, setProfile] = useState<Profile>()
+  const [photo, setPhoto] = useState('')
+  const [photoVersion, setPhotoVersion] = useState(0)
+
+  function applyProfile(p: Profile) {
+    setProfile(p)
+    setDark(p.theme === 'SYSTEM' ? matchMedia('(prefers-color-scheme: dark)').matches : p.theme === 'DARK')
+  }
+  useEffect(() => { request<Profile>('users/me').then(applyProfile).catch(() => {}) }, [])
+  useEffect(() => {
+    let url = ''
+    let current = true
+    fileRequest('users/me/avatar').then(r => r.blob()).then(b => {
+      if (current) setPhoto(url = URL.createObjectURL(b))
+    }).catch(() => {})
+    return () => { current = false; URL.revokeObjectURL(url) }
+  }, [photoVersion])
   useEffect(() => {
     fetch('/api/health/ready')
       .then(r => setApi(r.ok ? 'API and database connected' : 'API not ready'))
@@ -41,13 +60,14 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
       <main className="min-w-0 flex-1 p-4 md:p-6">
         <header className="mb-6 flex items-center justify-between">
           <h1 className="text-2xl font-semibold">{page}</h1>
-          <button onClick={() => logout().then(onLogout)} className="mr-2 ml-auto">Sign out {user.display_name}</button>
+          <button onClick={() => logout().then(onLogout)} className="mr-2 ml-auto">Sign out {profile?.display_name ?? user.display_name}</button>
+          {photo && <img src={photo} alt="" className="mr-2 size-8 rounded-full object-cover" />}
           <button onClick={() => setDark(!dark)} aria-label="Toggle theme" className="rounded-lg border border-slate-200 p-2 dark:border-zinc-800">
             {dark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
         </header>
         <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          {page === 'Messages' ? <Messages /> : page === 'Projects' ? <Projects /> : <p>This screen isn’t built yet.</p>}
+          {page === 'Settings' ? (profile ? <Settings profile={profile} photo={photo} onSaved={applyProfile} onPhoto={() => setPhotoVersion(v => v + 1)} /> : <p>Loading…</p>) : page === 'Messages' ? <Messages /> : page === 'Projects' ? <Projects /> : <p>This screen isn’t built yet.</p>}
           <p role="status" className="mt-2 text-slate-500">{api}</p>
         </section>
       </main>
